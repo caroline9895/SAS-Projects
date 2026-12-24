@@ -76,21 +76,21 @@ matrix GRE TOEFL UNI SOP LOR CGPA RES/group = ADMIT diagonal=
 (histogram normal);
 run;
 
-* Model 1/2/3
+* Model 1/2/3;
 proc discrim data=train outstat=astat out=trainout testdata=test testout=testout1
 method=normal pool=test manova listerr crosslisterr;
 class ADMIT; var GRE TOEFL UNI SOP LOR CGPA RES; 
 priors prop;
 run;
 
-* Model 4
+* Model 4;
 proc discrim data=train outstat=astat out=trainout testdata=test testout=testout1
 method=normal pool=test manova listerr crosslisterr;
 class ADMIT; var GRE TOEFL CGPA; 
 priors prop;
 run;
 
-*Model 5
+*Model 5;
 proc discrim data=train outstat=astat out=trainout testdata=test testout=testout1
 method=npar k=3 manova listerr crosslisterr;
 class ADMIT; var GRE TOEFL UNI SOP LOR CGPA RES; 
